@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mural Grid">
+<meta name="theme-color" content="#000000">
+<title>Mural Grid</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5l4.6-4.4a1.4 1.4 0 0 1 2 0l2.4 2.3 2-1.9a1.4 1.4 0 0 1 2 0l2 1.9"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.3" r=".6"/></symbol>
+ <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.2-1.7"/><circle cx="12" cy="15.3" r=".6"/></symbol>
+ <symbol id="i-torch" viewBox="0 0 24 24"><path d="M8.5 3.5h7l-1 4.5h-5z"/><path d="M9.5 8v11a2.5 2.5 0 0 0 5 0V8"/><path d="M12 11.5v2.5"/></symbol>
+ <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="2.4"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8.2 7.6L12 3.8l3.8 3.8"/><path d="M7 11H6.5A2.5 2.5 0 0 0 4 13.5v4A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-4a2.5 2.5 0 0 0-2.5-2.5H17"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.2 3.7 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2.8-6.3 6-10z"/></symbol>
+ <symbol id="i-pipette" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4M16 4a2.1 2.1 0 0 1 3 3l-2 2-3-3zM13.5 8L5.5 16l-.8 3.3L8 18.5l8-8"/></symbol>
+ <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.5-2-.4-1.2.3-2.2 1.6-2.2h1.7A3.7 3.7 0 0 0 20.5 12 8.5 8.5 0 0 0 12 3.5z"/><circle cx="7.8" cy="11.2" r="1"/><circle cx="10.4" cy="7.4" r="1"/><circle cx="14.8" cy="7.6" r="1"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+ <symbol id="i-dots" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1.8"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.8"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.8"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.8"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 7.5"/></symbol>
+ <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4.5V8h-3.5"/></symbol>
+ <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M9 7L4.5 17H9z"/><path d="M15 7l4.5 10H15z"/></symbol>
+ <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5L3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol>
+ <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="2"/><path d="M7 8.5v3M11 8.5v2M15 8.5v3M19 8.5v2"/></symbol>
+ <symbol id="i-opacity" viewBox="0 0 24 24"><path d="M12 3.5c3.2 3.7 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2.8-6.3 6-10z"/><path d="M12 3.5v16.5"/></symbol>
+ <symbol id="i-logo" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="8"/><path d="M8 24h32M24 8v32"/><circle cx="24" cy="24" r="4.5"/></symbol>
+</defs>
+</svg>
+
+<video id="cam" playsinline muted autoplay></video>
+
+<div id="stage">
+  <div id="frame">
+    <canvas id="wall"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="cells"></div>
+    <svg id="geo" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div class="edge"></div>
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  </div>
+  <div id="calib"><span id="calLabel"></span></div>
+</div>
+
+<div id="marks">
+  <i class="tick t"></i><i class="tick b"></i><i class="tick l"></i><i class="tick r"></i>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+</div>
+
+<div id="gv"><i></i></div>
+<div id="gh"><i></i></div>
+
+<div id="touch"></div>
+<div id="reticle"><i></i></div>
+
+<div id="top">
+  <button class="ib glass" id="torch" aria-label="Фонарик"><svg><use href="#i-torch"/></svg></button>
+  <div id="lvl" class="glass">
+    <svg viewBox="-30 -30 60 60"><circle class="ring" r="25"/><circle class="tgt" r="8"/><line class="cross" x1="-25" y1="0" x2="25" y2="0"/><line class="cross" x1="0" y1="-25" x2="0" y2="25"/><circle id="dot" r="5.5" cx="0" cy="0"/></svg>
+    <span id="deg">0.0°</span>
+  </div>
+  <button class="ib glass" id="focusBtn" aria-label="Найти фокус"><svg><use href="#i-focus"/></svg></button>
+</div>
+<div id="tinfo" class="glass"><span id="tlabel">1 / 1</span></div>
+
+<div id="empty" hidden>
+  <button class="btn glassbtn" id="cont" hidden>Продолжить работу</button>
+  <button class="btn" id="pick"><svg><use href="#i-photo"/></svg>Выбрать изображение</button>
+  <p>Эскиз или референс из галереи</p>
+  <div id="projRow" hidden></div>
+</div>
+
+<div id="mapPop" class="glass" hidden><div id="map2"></div><div class="prog"><i id="progI2"></i></div></div>
+<div id="projPop" class="glass" hidden><div class="plist"></div></div>
+<div id="nav" class="glass">
+  <button class="ib" id="prev" aria-label="Назад"><svg><use href="#i-left"/></svg></button>
+  <button class="ib" id="mapBtn" aria-label="Карта фрагментов"><svg><use href="#i-map"/></svg></button>
+  <span id="nlabel">1·1</span>
+  <button class="ib" id="done" aria-label="Фрагмент готов"><svg><use href="#i-check"/></svg></button>
+  <button class="ib" id="next" aria-label="Далее"><svg><use href="#i-right"/></svg></button>
+</div>
+
+<div id="bar" class="glass">
+  <button class="ib" id="bFile" aria-label="Файл"><svg><use href="#i-photo"/></svg></button>
+  <div id="op"><svg viewBox="0 0 24 24"><use href="#i-opacity"/></svg><input type="range" id="opacity" min="5" max="100" value="60" aria-label="Прозрачность"></div>
+  <button class="ib" id="bColors" aria-label="Цвета и приборы"><svg><use href="#i-palette"/></svg></button>
+  <button class="ib" id="bMove" aria-label="Размер, позиция, поворот"><svg><use href="#i-move"/></svg></button>
+  <button class="ib" id="bTune" aria-label="Настройки"><svg><use href="#i-tune"/></svg></button>
+</div>
+<button class="ib glass" id="bLock" aria-label="Замок"><svg><use id="lockUse" href="#i-unlock"/></svg></button>
+<button class="ib glass" id="fab" aria-label="Меню"><svg><use id="fabUse" href="#i-dots"/></svg></button>
+
+<div id="hline" hidden><span></span></div>
+<div id="hud" class="glass"></div>
+<div id="kp" hidden>
+  <div id="kpGrid"></div>
+  <i class="kh" data-i="0"></i><i class="kh" data-i="1"></i><i class="kh" data-i="2"></i><i class="kh" data-i="3"></i>
+  <div id="kpBar" class="glass"><button class="chip" id="kpReset">Сбросить</button><button class="chip pri" id="kpOk">Готово</button></div>
+  <div id="kpHint">Перетащите углы так, чтобы рамка совпала с углами стены</div>
+</div>
+
+<!-- Быстрая панель: размер, поворот, позиция -->
+<div id="tf" class="glass">
+  <div class="trow"><span class="tl">Размер</span>
+    <button class="ib glass hold" data-act="s-" aria-label="Меньше"><svg><use href="#i-minus"/></svg></button>
+    <input type="range" id="tSize" min="10" max="400" value="100" aria-label="Размер">
+    <button class="ib glass hold" data-act="s+" aria-label="Больше"><svg><use href="#i-plus"/></svg></button>
+    <b class="tv" id="tSizeV">100%</b></div>
+  <div class="trow"><span class="tl">Поворот</span>
+    <button class="ib glass hold" data-act="r-" aria-label="Против часовой"><svg><use href="#i-minus"/></svg></button>
+    <input type="range" id="tRot" min="-180" max="180" value="0" aria-label="Поворот">
+    <button class="ib glass hold" data-act="r+" aria-label="По часовой"><svg><use href="#i-plus"/></svg></button>
+    <b class="tv" id="tRotV">0°</b></div>
+  <div class="trow pos"><span class="tl">Позиция</span>
+    <div class="pad">
+      <button class="ib glass hold up" data-act="up" aria-label="Вверх"><svg style="transform:rotate(90deg)"><use href="#i-left"/></svg></button>
+      <button class="ib glass hold lf" data-act="left" aria-label="Влево"><svg><use href="#i-left"/></svg></button>
+      <button class="ib glass ct" data-act="center" aria-label="В центр"><svg><use href="#i-focus"/></svg></button>
+      <button class="ib glass hold rt" data-act="right" aria-label="Вправо"><svg><use href="#i-right"/></svg></button>
+      <button class="ib glass hold dn" data-act="down" aria-label="Вниз"><svg style="transform:rotate(-90deg)"><use href="#i-left"/></svg></button>
+    </div>
+    <div class="xy">
+      <label><i>X</i><input type="range" id="tX" min="-500" max="500" value="0" aria-label="Положение по горизонтали"></label>
+      <label><i>Y</i><input type="range" id="tY" min="-500" max="500" value="0" aria-label="Положение по вертикали"></label>
+    </div></div>
+  <div class="chips c">
+    <button class="chip" data-act="r90"><svg><use href="#i-rotate"/></svg>+90°</button>
+    <button class="chip" data-act="s100">100%</button>
+    <button class="chip" data-act="home">Вернуть</button>
+  </div>
+</div>
+
+<div id="panel" class="glass">
+  <div class="seg" id="tabs">
+    <button data-t="grid">Сетка</button>
+    <button data-t="view">Вид</button>
+    <button data-t="cam">Камера</button>
+    <button data-t="out">Вывод</button>
+  </div>
+
+  <!-- СЕТКА -->
+  <section class="sec" data-s="grid">
+    <h4>Фрагменты</h4>
+    <div class="grp">
+    <div class="row"><div>Разбить на<small id="tcount">1 фрагмент</small></div>
+      <div class="step"><button class="ib glass" id="nMinus" aria-label="Меньше"><svg><use href="#i-minus"/></svg></button><b id="nVal">1</b><button class="ib glass" id="nPlus" aria-label="Больше"><svg><use href="#i-plus"/></svg></button></div></div>
+    <div class="row"><div>Лист для рисования<small id="sheetHint">Сетка подберётся сама</small></div></div>
+    <div class="chips" id="sheets">
+      <button class="chip" data-sh="A6">A6</button><button class="chip" data-sh="A5">A5</button><button class="chip" data-sh="A4">A4</button><button class="chip" data-sh="A3">A3</button><button class="chip" data-sh="A2">A2</button><button class="chip" data-sh="A1">A1</button><button class="chip" data-sh="A0">A0</button>
+      <button class="chip" data-sh="10×15">10×15</button><button class="chip" data-sh="13×18">13×18</button><button class="chip" data-sh="Letter">Letter</button><button class="chip" data-sh="custom">Свой</button>
+    </div>
+    <div class="row" id="customRow" hidden><div>Свой размер, см<small>Ширина × высота листа</small></div>
+      <div class="inline"><input class="num s" id="customW" type="number" inputmode="decimal" value="15"><span class="x">×</span><input class="num s" id="customH" type="number" inputmode="decimal" value="20"></div></div>
+    </div>
+    <div id="mapWrap" hidden>
+      <h4>Карта фрагментов</h4>
+      <div class="grp gp">
+      <div id="map"></div>
+      <div class="prog"><i id="progI"></i></div>
+      <div class="chips mt"><button class="chip" id="expTile"><svg><use href="#i-share"/></svg>Сохранить фрагмент</button></div>
+      <div class="hint">Нажмите на ячейку, чтобы перейти. Галочка в нижней панели отмечает фрагмент готовым. Свайп тремя пальцами тоже листает фрагменты.</div>
+      </div>
+    </div>
+
+    <h4>Размер</h4>
+    <div class="grp">
+    <div class="row"><div>Ширина стены, см<small id="tsize">—</small></div><input class="num" id="wcm" type="number" inputmode="decimal" value="100"></div>
+    <div class="row"><div>Реальный размер<small id="pxInfo">Не выполнена</small></div><button class="chip" id="realBtn" disabled>1:1</button></div>
+
+    </div>
+    <h4>Помощники</h4>
+    <div class="grp">
+    <div class="row"><div>Клетки<small>Шаг, см. На стыках фрагментов продолжаются</small></div><div class="inline"><input class="num s" id="cellCm" type="number" inputmode="decimal" value="10"><div class="sw" data-k="cells"></div></div></div>
+    <div class="row"><div>Направляющие<small>Две линии, их можно двигать пальцем</small></div><div class="sw" data-k="guides"></div></div>
+    <div class="row"><div>Золотое сечение<small>Линии на всём изображении</small></div><div class="sw" data-k="golden"></div></div>
+    <div class="row"><div>Диагонали<small>Две диагонали всего изображения</small></div><div class="sw" data-k="diag"></div></div>
+    <div class="row"><div>Линия высоты<small id="hInfo">Нужна калибровка</small></div><div class="sw" data-k="hOn"></div></div>
+    <div class="row" id="hRow" hidden><div>Высота линии и центра экрана, см<small>От пола до линии и до центра экрана</small></div><div class="inline"><input class="num s" id="hCm" type="number" inputmode="decimal" value="150"><span class="x">/</span><input class="num s" id="hCenter" type="number" inputmode="decimal" value="100"></div></div>
+    <div class="row"><div>Положение у каждого фрагмента<small>При возврате фрагмент встаёт как был</small></div><div class="sw on" data-k="fragPose"></div></div>
+    <div class="row"><div>Эталон положения<small id="refInfo">Поставьте первый фрагмент и нажмите «Запомнить»: остальные откроются так же</small></div><div class="inline"><button class="chip" id="refClr">Сброс</button><button class="chip" id="refSet">Запомнить</button></div></div>
+    <div class="row"><div>Открывать по эталону<small>Масштаб и положение берутся из эталона</small></div><div class="sw" data-k="refOn"></div></div>
+    </div>
+  </section>
+
+  <!-- ВИД -->
+  <section class="sec" data-s="view">
+    <h4>Режим</h4>
+    <div class="grp">
+    <div class="seg" id="modes"><button data-m="color">Цвет</button><button data-m="gray">Ч/Б</button><button data-m="edge">Контур</button><button data-m="tone">Тона</button></div>
+    </div>
+    <h4>Настройка</h4>
+    <div class="grp">
+    <div class="row"><div>Яркость<small id="bv">0</small></div><div class="sl"><input type="range" id="bright" min="-100" max="100" value="0" aria-label="Яркость"></div></div>
+    <div class="row"><div>Контраст<small id="cv">0</small></div><div class="sl"><input type="range" id="contrast" min="-100" max="100" value="0" aria-label="Контраст"></div></div>
+    <div class="row" id="thrRow" hidden><div>Порог контура<small id="tv">35</small></div><div class="sl"><input type="range" id="thr" min="5" max="100" value="35" aria-label="Порог контура"></div></div>
+    <div class="row" id="toneRow" hidden><div>Ступеней тона<small id="nv">4</small></div><div class="sl"><input type="range" id="toneN" min="3" max="5" step="1" value="4" aria-label="Ступени тона"></div></div>
+    <div class="row"><div>Инвертировать<small>В контуре линии станут белыми</small></div><div class="sw" data-k="invertImg"></div></div>
+    </div>
+    <h4>Палитра</h4>
+    <div class="grp">
+    <div class="chips"><button class="chip" id="palBtn"><svg><use href="#i-drop"/></svg>Цвета фрагмента</button><button class="chip" id="pipBtn"><svg><use href="#i-pipette"/></svg>Пипетка</button></div>
+    <div id="pal"></div>
+    </div>
+    <h4>Изображение</h4>
+    <div class="grp">
+    <div class="chips">
+      <button class="chip" id="rotBtn"><svg><use href="#i-rotate"/></svg>Повернуть</button>
+      <button class="chip" id="flipBtn"><svg><use href="#i-flip"/></svg>Отразить</button>
+      <button class="chip" id="resetView">Сбросить вид</button>
+    </div>
+    </div>
+  </section>
+
+  <!-- КАМЕРА -->
+  <section class="sec" data-s="cam">
+    <h4>Фокус</h4>
+    <div class="grp">
+    <div class="row"><div>Автофокус<small>Камера сама держит резкость</small></div><div class="sw on" data-k="af"></div></div>
+    <div class="row"><div>Замок фиксирует и фокус<small>Положение и резкость не меняются</small></div><div class="sw on" data-k="lockFocus"></div></div>
+    <div class="hint" id="focusInfo">—</div>
+    </div>
+    <h4>Перспектива</h4>
+    <div class="grp">
+    <div class="row"><div>Компенсация наклона<small>Картинка подстраивается под угол телефона</small></div><div class="sw on" data-k="comp"></div></div>
+    <div class="row"><div>Инвертировать наклон<small>Если картинка «убегает» при наклоне</small></div><div class="sw" data-k="inv"></div></div>
+    <div class="row"><div>Угол обзора камеры<small id="fovv">68°</small></div><div class="sl"><input type="range" id="fov" min="45" max="90" value="68" aria-label="Угол обзора"></div></div>
+    </div>
+    <h4>Интерфейс</h4>
+    <div class="grp">
+    <div class="row"><div>Автоприглушение<small>Кнопки тускнеют в тёмном помещении</small></div><div class="sw" data-k="autoDim"></div></div>
+    <div class="row"><div>Отклик при магните<small>Щелчок и вибрация (вибрации в Safari нет)</small></div><div class="sw" data-k="haptic"></div></div>
+    </div>
+    <h4>Масштаб</h4>
+    <div class="grp">
+    <div class="row"><div>Калибровка по листу<small>Совместить рамку с листом на камере</small></div><button class="chip" id="calBtn"><svg><use href="#i-ruler"/></svg>Начать</button></div>
+    </div>
+  </section>
+
+  <!-- ВЫВОД -->
+  <section class="sec" data-s="out">
+    <h4>Проектор</h4>
+    <div class="grp">
+    <div class="row"><div>Режим проектора<small>Чистое изображение без камеры и интерфейса. Вывод через AirPlay или кабель</small></div><div class="sw" data-k="proj"></div></div>
+    <div class="row"><div>Зеркало<small>Для проекции на просвет</small></div><div class="sw" data-k="mirror"></div></div>
+    <div class="row"><div>Вся стена вокруг фрагмента<small>В режиме проектора текущий фрагмент яркий, остальное приглушено</small></div><div class="sw" data-k="dimAll"></div></div>
+    <div class="row"><div>Реальный размер на стене<small>Измерьте ширину светящегося прямоугольника после подгонки углов, см. «1:1» подгонит фрагмент под его настоящую ширину</small></div><div class="inline"><input class="num s" id="projCm" type="number" inputmode="decimal" placeholder="см"><button class="chip" id="projReal">1:1</button></div></div>
+    <div class="row"><div>Подгонка углов<small>Выровняйте картинку по углам стены, если проектор стоит под углом</small></div><div class="inline"><button class="chip" id="kpClr">Сброс</button><button class="chip" id="kpBtn">Настроить</button></div></div>
+    </div>
+    <h4>Проект</h4>
+    <div class="grp">
+    <div class="row"><div>Резервная копия<small>Один файл: картинка, положение, сетка, отметки</small></div><div class="inline"><button class="chip" id="projExp">Экспорт</button><button class="chip" id="projImp">Импорт</button></div></div>
+    </div>
+    <h4>VR</h4>
+    <div class="grp">
+    <div class="row"><div>Meta Quest (AR)<small>Откройте этот адрес в браузере очков и загрузите резервную копию проекта: картинка встанет на стену в натуральную величину</small></div><button class="chip" id="xrLink">Адрес</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- окно цветов и приборов -->
+<div id="cw" hidden>
+  <button class="ib glass" id="cwDown" aria-label="Ниже" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="cwBox">
+    <header>
+      <b id="cwTitle">Цвета и приборы</b>
+      <button class="ib" id="cwSetsBtn" aria-label="Наборы"><svg><use href="#i-tune"/></svg></button>
+      <button class="ib" id="cwClose" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div id="cwMain" class="cwpane">
+      <div class="seg" id="cwScope"><button data-v="tile">Фрагмент</button><button data-v="all">Всё изображение</button></div>
+      <div class="seg" id="cwTypes"><button data-v="marker">Маркеры</button><button data-v="pencil">Карандаши</button><button data-v="both">Оба</button></div>
+      <div class="row"><div>Максимум цветов<small id="cwMaxV">12</small></div><div class="sl"><input type="range" id="cwMax" min="3" max="40" value="12" aria-label="Максимум цветов"></div></div>
+      <div class="seg" id="cwView"><button data-v="photo">Изображение</button><button data-v="poster">Из приборов</button></div>
+      <div id="cwStage"><canvas id="cwCv"></canvas><i id="cwRing"></i></div>
+      <div class="hint">Коснитесь картинки, чтобы узнать цвет. Удержание включает лупу с прицелом, цвет берётся из центра при отпускании.</div>
+      <div id="cwProg" class="cwprog" hidden></div>
+      <div id="cwPick" hidden></div>
+      <div class="chips"><button class="chip" id="cwBuy"><svg><use href="#i-share"/></svg>Что докупить</button><button class="chip" id="cwSum"><svg><use href="#i-share"/></svg>Сводка по работе</button></div>
+      <h4>Цвета изображения</h4>
+      <div class="seg" id="cwSort"><button data-v="num">По номеру</button><button data-v="share">По доле</button><button data-v="layers">Слоями</button></div>
+      <div id="cwList"></div>
+    </div>
+    <div id="cwSetsPane" class="cwpane" hidden></div>
+    <div id="cwBuyPane" class="cwpane" hidden></div>
+  </div>
+  <canvas id="cwLoupe" width="240" height="240" hidden></canvas>
+  <div id="cwDlg" hidden></div>
+</div>
+
+<div id="calbar" class="glass">
+  <div id="caltxt"></div>
+  <div class="chips c">
+    <button class="chip" id="calRot"><svg><use href="#i-rotate"/></svg>Лист повернуть</button>
+    <button class="chip" id="calCancel">Отмена</button>
+    <button class="chip pri" id="calOk">Готово</button>
+  </div>
+</div>
+
+<div id="start">
+  <div class="card glass">
+    <div class="logo glass"><svg viewBox="0 0 48 48" style="stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#i-logo"/></svg></div>
+    <h1>Mural Grid</h1>
+    <p>Разметка муралов и росписей: сетка фрагментов, наложение на камеру, режим проектора.</p>
+    <button class="btn" id="go">Начать</button>
+  </div>
+</div>
+
+<div id="toast" class="glass"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="projFile" accept=".json,.mural,application/json" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/image.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/gestures.js"></script>
+<script src="js/level.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/calib.js"></script>
+<script src="js/transform.js"></script>
+<script src="js/palettes.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/colorwin.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/keystone.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

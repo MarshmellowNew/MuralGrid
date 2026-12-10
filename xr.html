@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mural Grid XR</title>
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h4{margin:20px 0 6px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.6;font-weight:600}
+p{opacity:.7;font-size:14px;line-height:1.4;margin:4px 0 10px}
+.grp{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);border-radius:18px;padding:2px 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:.5px solid rgba(255,255,255,.14)}
+.row:first-child{border-top:0}
+.row small{display:block;opacity:.6;font-size:12px;margin-top:2px}
+input[type=number]{width:84px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;text-align:center;font-size:16px}
+.chip{height:36px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25);cursor:pointer}
+.chip.pri{background:#eee;color:#111}
+.chip[disabled]{opacity:.35}
+#msg{font-size:13px;margin:10px 4px;min-height:18px}
+#thumb{max-width:100%;max-height:160px;border-radius:12px;display:block;margin:10px auto}
+ul{padding-left:18px;margin:6px 0;font-size:14px;line-height:1.5;opacity:.85}
+</style>
+</head>
+<body>
+<main>
+<h1>Mural Grid XR</h1>
+<p>Картинка на стене в натуральную величину, в очках с цветным проходом камеры (Meta Quest 3, 3S, Pro). Страницу нужно открыть в браузере очков.</p>
+
+<h4>Картинка</h4>
+<div class="grp">
+  <div class="row"><div>Открыть<small>Картинка или резервная копия из Mural Grid (.json)</small></div><button class="chip" id="xOpen">Выбрать</button></div>
+  <div id="xInfo" class="row" hidden><div id="xName"></div></div>
+</div>
+<img id="thumb" alt="" hidden>
+
+<h4>Размеры</h4>
+<div class="grp">
+  <div class="row"><div>Ширина стены, см<small>Размер всей картинки на стене</small></div><input type="number" id="xW" value="100" inputmode="decimal"></div>
+  <div class="row"><div>Разбить на<small>Число фрагментов по стороне</small></div><input type="number" id="xN" value="1" min="1" max="12"></div>
+  <div class="row"><div>Фрагмент<small>Номер подсвечиваемого фрагмента</small></div><input type="number" id="xK" value="1" min="1"></div>
+  <div class="row"><div>Клетки, см<small>0 — без клеток</small></div><input type="number" id="xCell" value="0" min="0"></div>
+</div>
+
+<div id="msg"></div>
+<button class="chip pri" id="xGo" disabled>Войти в AR</button>
+
+<h4>Управление в очках</h4>
+<div class="grp" style="padding:10px 16px">
+<ul>
+<li><b>Курок</b>: поставить центр картинки в точку на стене. Курок на пустой стене тоже работает: луч ловит плоскости, которые очки уже распознали.</li>
+<li><b>Два угла</b> (кнопка X левого контроллера): курком отметьте верхний левый угол, затем нижний правый. Картинка встанет между ними.</li>
+<li><b>Грип</b> одной рукой: тащить картинку по стене. Грипом обеих рук: растянуть или сжать.</li>
+<li><b>Правый стик</b>: вверх и вниз масштаб, вправо и влево поворот.</li>
+<li><b>Левый стик</b> вверх и вниз: прозрачность.</li>
+<li><b>A / B</b> справа: следующий и предыдущий фрагмент.</li>
+<li><b>Y</b> слева: клетки включить и выключить. <b>Нажатие правого стика</b>: подсветка только текущего фрагмента.</li>
+</ul>
+<p style="opacity:.55;font-size:12px">Положение не запоминается между запусками: перед работой поставьте картинку заново. Если очки потеряли отслеживание, картинка может уехать.</p>
+</div>
+</main>
+<input type="file" id="xFile" accept="image/*,.json,application/json" hidden>
+<script src="js/xr-math.js"></script>
+<script src="js/xr.js"></script>
+</body>
+</html>
